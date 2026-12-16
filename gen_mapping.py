@@ -130,8 +130,35 @@ def parse_version(version_str: str) -> Tuple:
     try:
         parts = version_str.split('.')
         return tuple(int(p) for p in parts)
-    except:
+    except Exception:
         return (999, 999)
+
+
+def tracked_ios_versions() -> List[str]:
+    """iOS releases that have a version snapshot, oldest first.
+
+    Simulator hashes are not part of this sequence. A key stays in one range
+    across releases that have no snapshot between them, including 8.4 to 9.0,
+    9.3 to 10.0, 11.4 to 12.0, 12.5 to 13.0, 13.7 to 14.0, 14.8 to 15.0,
+    15.8 to 16.0, 16.7 to 17.0, 17.7 to 18.0, and 18.7 to 26.0.
+    """
+    versions_dir = Path('versions')
+    if not versions_dir.exists():
+        return []
+    names = []
+    for path in versions_dir.glob('version-*.txt'):
+        if path.name in ('version-stats.txt', 'version-sim.txt'):
+            continue
+        names.append(path.stem.replace('version-', ''))
+    return sorted(set(names), key=parse_version)
+
+
+def next_tracked_version() -> Dict[str, str]:
+    versions = tracked_ios_versions()
+    return {versions[i]: versions[i + 1] for i in range(len(versions) - 1)}
+
+
+NEXT_TRACKED_VERSION = next_tracked_version()
 
 def format_version_ranges(obfuscated_key: str, key_versions_data: Dict[str, List[str]]) -> str:
     """Format version ranges for a key, showing gaps clearly."""
@@ -179,14 +206,9 @@ def format_version_ranges(obfuscated_key: str, key_versions_data: Dict[str, List
         curr_version = versions[i]
         prev_version = versions[i-1]
 
-        curr_parts = parse_version(curr_version)
-        prev_parts = parse_version(prev_version)
-
-        # Check if versions are consecutive (allow minor version increments)
-        is_consecutive = (
-            (curr_parts[0] == prev_parts[0] and curr_parts[1] == prev_parts[1] + 1) or  # Minor bump
-            (curr_parts[0] == prev_parts[0] + 1 and curr_parts[1] == 0)  # Major bump to .0
-        )
+        # Consecutive means the next tracked release, not major+1.
+        # 18.7 is followed by 26.0, and 8.4 is followed by 9.0.
+        is_consecutive = NEXT_TRACKED_VERSION.get(prev_version) == curr_version
 
         if is_consecutive:
             range_end = curr_version

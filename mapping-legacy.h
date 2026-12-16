@@ -198,7 +198,7 @@ static const struct tKeyMapping keyMappingTableLegacy[] = {
     "grEfqkFsEkgnJH1nl9sodw", "effective-production-status-sep", // iOS 7.0+ (removed in 27.0)
     "gukw/2mRLE2GyqXJFEu7ng", "rear-hdr-on", // non-gestalt-key // iOS 9.0+ (removed in 27.0)
     "GvmsjQ/68T7do2CJxUhMig", "bluetooth-dev-addr0", // non-gestalt-key // iOS 7.1+ (removed in 27.0)
-    "h0OUwg53vKp+IPdzLG4NrA", "mesa", // non-gestalt-key // iOS 8.0-11.4, 14.0-18.7, 26.0-26.6 (removed in 27.0)
+    "h0OUwg53vKp+IPdzLG4NrA", "mesa", // non-gestalt-key // iOS 8.0-11.4, 14.0-26.6 (removed in 27.0)
     "H4f1y1sEDUUUROeb4FZJ4A", "natural-volume-arrangement", // non-gestalt-key // iOS 15.0+ (removed in 27.0)
     "H6fcS+aUfwP3KiWwU9YybQ", "MultitaskingCapability", // Simulator
     "h9v96tCehBWUil/aJ7UrcA", "ui-pinned-app", // non-gestalt-key // iOS 14.0+ (removed in 27.0)
