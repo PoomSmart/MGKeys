@@ -83,63 +83,15 @@ If you already have `versions/version-${VERSION}.txt` from an earlier beta diff,
 
 Update README **only**: `The keys are currently based on iOS <VERSION>.`
 
-### When to still extract the dylib
+### When to still run Option A or B
 
-- No ipsw-diffs folder yet, or the diff is not enough for a full hash snapshot
-- Need the authoritative full hash list, not an incremental delta
-- Non-gestalt / DeviceTree obfuscated keys (`ipsw extract --remote --dtree`, then `recover_from_dtree.py`)
-- Removed keys or large string-table churn the diff does not explain
-- After Option C, optional reconcile: one Option B run, then replace the incremental snapshot with `discover.sh` output
+- First snapshot for a major iOS release or no ipsw-diffs folder yet
+- Need authoritative full hash list (941+ keys), not incremental delta
+- Non-gestalt / DeviceTree obfuscated keys (`recover_from_dtree.py`)
+- Removed keys or large string table churn you cannot interpret from the diff alone
+- After Option C, optional reconcile: one Option B run to replace incremental snapshot with discover output
 
-Use Option A only to keep the dyld shared cache for IDA, or when `ipsw` is older than 3.1.762.
-
-## Option B: dylib from an IPSW URL (gestalt-only)
-
-Requires `ipsw` **≥ 3.1.762** ([v3.1.762](https://github.com/blacktop/ipsw/releases/tag/v3.1.762): `ipsw dyld extract` takes an IPSW or URL and writes the named dylib without a prior `ipsw extract --dyld`). Check with `ipsw version`.
-
-```bash
-DEVICE=iPhone15,2
-VERSION=27.2
-ARCH=arm64e
-
-ipsw download ipsw --device "$DEVICE" --version "$VERSION" --urls
-# Copy the Restore.ipsw URL from that output. Unindexed betas: use the Apple URL directly.
-
-ipsw dyld extract "$URL" libMobileGestalt.dylib \
-  --device "$DEVICE" --arch "$ARCH" --output . --force
-
-./discover.sh && ./deobfuscate.sh "$ARCH"
-./discover-version.sh "$DEVICE" "$VERSION" --post-process-only
-
-comm -13 <(sort versions/version-<PREV>.txt) <(sort "versions/version-${VERSION}.txt")
-comm -23 <(sort versions/version-<PREV>.txt) <(sort "versions/version-${VERSION}.txt")
-```
-
-`--device` picks one device's cache on a universal IPSW. `--arch arm64e` picks the cache when several architectures are present. With a URL, the dylib lands in `--output` (the current directory when `--output` is omitted). `--all` and `--stubs` still need a `dyld_shared_cache` file.
-
-On 3.1.762 and 3.1.763, if that SystemOS image has no cache reader, `dyld extract` range-copies the cache into a temp directory (about 7 GiB, 84 files, for iPhone19,2 on 27.3), extracts the dylib, and deletes the temp copy. Network cost is the cache, not the 10–15 GiB IPSW. The cache is not left on disk. **3.1.763** prints progress during that copy.
-
-DeviceTree without the IPSW, only when non-gestalt recovery needs it:
-
-```bash
-ipsw extract --remote --dtree --output . "$URL"
-./dump-dtree.sh "$(find . -name 'DeviceTree*' -type f -not -name '*.json' | head -1)"
-```
-
-Do not follow that with `ipsw extract --dyld --remote` or `dump-dtree.sh -d -v`.
-
-`discover-version.sh --remote-extract` is the pre-3.1.762 path. It still runs `ipsw extract --dyld --remote` / `ipsw download ipsw --dyld` and keeps the cache under `dyld_shared_cache/`. Use it only when `ipsw dyld extract <URL>` is unavailable.
-
-For an unindexed beta:
-
-```bash
-ipsw dyld extract "https://updates.cdn-apple.com/path/to/restore.ipsw" \
-  libMobileGestalt.dylib --device iPhone16,1 --arch arm64e --output . --force
-```
-
-Beta builds are stored under the final version number, so beta 5 of iOS 27.0 uses `versions/version-27.0.txt`.
-
-## Option A: full IPSW once (keep the cache, or old ipsw)
+## Option A — full IPSW once (dylib + dtree)
 
 ```bash
 DEVICE=iPhone15,2
@@ -166,7 +118,27 @@ ipsw extract --dtree "$IPSW"
 # Optional: rm -f "$IPSW"
 ```
 
-Prefer Option B when the only artifact you need is `libMobileGestalt.dylib`.
+## Option B — remote dyld once (gestalt-only)
+
+```bash
+./discover-version.sh iPhone15,2 26.6 --remote-extract
+comm -13 <(sort versions/version-26.5.txt) <(sort versions/version-26.6.txt)
+comm -23 <(sort versions/version-26.5.txt) <(sort versions/version-26.6.txt)
+```
+
+Add dtree later from a kept local IPSW: `./dump-dtree.sh <file.ipsw>` — not `-d -v` remote mode.
+
+For an unindexed beta, provide the final version, build, and direct Apple URL:
+
+```bash
+./discover-version.sh iPhone16,1 27.0 arm64e \
+  --build 24A5408d \
+  --ipsw-url "https://updates.cdn-apple.com/path/to/restore.ipsw"
+./dump-dtree.sh --url "https://updates.cdn-apple.com/path/to/restore.ipsw"
+```
+
+Beta builds are stored under the final version number, so beta 5 of iOS 27.0
+uses `versions/version-27.0.txt`.
 
 ## Post-process only (after local extract)
 
@@ -226,13 +198,10 @@ Implemented in `obfuscate.py` as `calculate_obfuscated_key()`.
 
 ## Scripts to avoid combining (redundant fetches)
 
-`discover-version.sh --remote-extract` and `extract-version-hashes.sh --remote-extract` still download the dyld shared cache. For gestalt-only work on `ipsw` ≥ 3.1.762, run `ipsw dyld extract <URL> libMobileGestalt.dylib` once instead.
-
 Do not run these in sequence for the same version:
 
 1. `extract-version-hashes.sh --remote-extract`
 2. `discover-version.sh --remote-extract`
 3. `dump-dtree.sh -d <DEVICE> -v <VERSION>`
-4. `ipsw extract --dyld --remote` after `ipsw dyld extract <URL>`
 
-Use Option B for the dylib. Add `ipsw extract --remote --dtree` only when DeviceTree recovery needs it. Use Option A when the shared cache must stay on disk.
+Use Option A or B instead.
