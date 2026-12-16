@@ -787,6 +787,7 @@ KEY_IOS_VERSIONS = {
     "XEzIXVPlevxuEIpZrMY+8A": "8.0",
     "XFtUsQP3AyqT4CazSb5VCw": "7.0",
     "XFx5cRZ0tJYl+xJUCEgjnQ": "8.0",
+    "XG6DPfxC8emDjEqp8i7P9A": "27.3",
     "XI87Zkcr5j1B/p2dom/B6A": "7.0",
     "XIcF5FOyQlt/H79oFw9ciA": "10.0",
     "XKpK5v7PGzbe7igjloNBpQ": "10.0",

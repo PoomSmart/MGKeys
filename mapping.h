@@ -1,9 +1,9 @@
 #include "struct.h"
 
-// Total: 941 keys
-// Deobfuscated: 939 keys (99.79%)
-// Total gestalt keys: 928 keys
-// Deobfuscated gestalt: 928 keys (100.0%)
+// Total: 942 keys
+// Deobfuscated: 940 keys (99.79%)
+// Total gestalt keys: 929 keys
+// Deobfuscated gestalt: 929 keys (100.0%)
 // Unexplored: 0 keys
 
 static const struct tKeyMapping keyMappingTable[] = {
@@ -136,7 +136,7 @@ static const struct tKeyMapping keyMappingTable[] = {
     "7DfjbzhvH/GDkhio1dv8fA", "HasSEP", // iOS 7.0+
     "7IgVvZZLtNjMFdInQlKg6A", "SoftwareBehavior", // iOS 7.0+
     "7l0BaQsNxJCanoeHMJ2huA", "AllowYouTube", // iOS 7.0+
-    "7mV26K/1a+wTtqiunvHMUQ", "PhosphorusCapability", // iOS 8.0-8.2, 10.0-18.7, 26.0-27.0, 27.2+
+    "7mV26K/1a+wTtqiunvHMUQ", "PhosphorusCapability", // iOS 8.0-8.2, 10.0-18.7, 26.0-27.0, 27.2-27.3+
     "7UhDrmrZozgwO+3AgUbHxw", "DeviceSupportsSecureMicrophone", // iOS 13.4+
     "7VoVaBmSuokzovhUkiDx6Q", "SecondaryWifiMacAddress", // iOS 7.1+
     "7VTj7i4H15Huh52uDWc4Zw", "FanCount", // iOS 26.4+
@@ -166,7 +166,7 @@ static const struct tKeyMapping keyMappingTable[] = {
     "913P3Zsei09w0GSSOaBD+w", "VolumeUpButtonNormalizedCGRect", // iOS 16.3+
     "91LyMcx4z1w3SGVeqteMnA", "BasebandRegionSKU", // iOS 7.0+
     "96GRvvjuBKkU4HzNsYcHPA", "MinimumSupportediTunesVersion", // iOS 7.0+
-    "97JDvERpVwO+GHtthIh7hA", "RegulatoryModelNumber", // iOS 7.0-15.8, 17.0-17.7, 26.0-27.0, 27.2+
+    "97JDvERpVwO+GHtthIh7hA", "RegulatoryModelNumber", // iOS 7.0-15.8, 17.0-17.7, 26.0-27.0, 27.2-27.3+
     "9MZ5AdH43csAUajl/dU+IQ", "SupportedDeviceFamilies", // iOS 7.0+
     "9n2qz3uDC5nSe1xZG1/Bkw", "CarrierInstallCapability", // iOS 7.0+
     "9N7qIucqhr0Cy2/Tk27/hw", "DeviceCoverGlassColor", // iOS 10.0+
@@ -861,6 +861,7 @@ static const struct tKeyMapping keyMappingTable[] = {
     "XEzIXVPlevxuEIpZrMY+8A", "Skey", // iOS 8.0+
     "XFtUsQP3AyqT4CazSb5VCw", "DeviceSupportsCarIntegration", // iOS 7.0+
     "XFx5cRZ0tJYl+xJUCEgjnQ", "NFCRadioCalibrationDataPresent", // iOS 8.0+
+    "XG6DPfxC8emDjEqp8i7P9A", "HasRoundedCornerDisplay", // iOS 27.3+
     "XI87Zkcr5j1B/p2dom/B6A", "AWDLCapability", // iOS 7.0+
     "XIcF5FOyQlt/H79oFw9ciA", "PipelinedStillImageProcessingCapability", // iOS 10.0+
     "XjG5q4m+sX+F9Prap4MBAQ", "IsComputePacketBridge", // iOS 18.6+

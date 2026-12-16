@@ -851,6 +851,7 @@ keys = {
     "XEzIXVPlevxuEIpZrMY+8A": "Skey",
     "XFtUsQP3AyqT4CazSb5VCw": "DeviceSupportsCarIntegration",
     "XFx5cRZ0tJYl+xJUCEgjnQ": "NFCRadioCalibrationDataPresent",
+    "XG6DPfxC8emDjEqp8i7P9A": "HasRoundedCornerDisplay",
     "XI87Zkcr5j1B/p2dom/B6A": "AWDLCapability",
     "XIcF5FOyQlt/H79oFw9ciA": "PipelinedStillImageProcessingCapability",
     "XjG5q4m+sX+F9Prap4MBAQ": "IsComputePacketBridge",
