@@ -354,7 +354,7 @@ KEY_IOS_VERSIONS = {
     "E0wrprlNya8gngoVpPXj2w": "16.0",
     "E2iZGHvwvi387UKi9wC2Mg": "sim",
     "E3qwwdwgUSy6FV6VC+Uf3A": "14.0",
-    "E4vGMChwcVRKD8hMVxnRvg": "18.7",
+    "E4vGMChwcVRKD8hMVxnRvg": "18.6",
     "E9a3UzlfYjWEB9viQCHNAA": "13.4",
     "EImfMz+bzJrUkVQKyY6tEg": "8.0",
     "EJRyIpTkLz2+Lb6XWy10bQ": "7.0",
@@ -1766,6 +1766,5 @@ KEY_IOS_REMOVED = {
 # These keys disappeared in some versions but came back later
 KEY_IOS_REINTRODUCED = {
     "7mV26K/1a+wTtqiunvHMUQ": ["10.0"],
-    "97JDvERpVwO+GHtthIh7hA": ["17.0", "26.0"],
     "h0OUwg53vKp+IPdzLG4NrA": ["14.0"],
 }
